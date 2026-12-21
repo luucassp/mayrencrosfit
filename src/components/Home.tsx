@@ -24,7 +24,11 @@ type Props = {
   onAbrirDia: (iso: string) => void;
 };
 
-const TREINOS_SEMANA = 6; // TER–DOM · segunda = descanso
+// A meta semanal não é mais fixa: a semana de retomada (21–27/12) treina na
+// segunda e tem 7 dias programados, as demais descansam na segunda e têm 6.
+// Por isso ela é contada a partir do próprio ciclo. Fora do ciclo não há nada
+// programado, e aí este padrão serve só pra o anel não ficar sobre zero.
+const TREINOS_SEMANA_PADRAO = 6;
 
 function saudacao() {
   const h = new Date().getHours();
@@ -142,6 +146,7 @@ export default function Home({ user, token, onVerCiclo, onVerBiblioteca, onVerEv
   }, [token]);
 
   const semana = semanaDoCiclo(historico);
+  const treinosDaSemana = semana.filter((d) => d.dia).length || TREINOS_SEMANA_PADRAO;
   const hojeIdx = (new Date().getDay() + 6) % 7;
   const slotHoje = semana[hojeIdx];
   const diaHoje = slotHoje?.dia ?? null;
@@ -314,11 +319,11 @@ export default function Home({ user, token, onVerCiclo, onVerBiblioteca, onVerEv
               <div className="text-[10px] font-mono text-[#666] tracking-widest">ESTA SEMANA</div>
             </div>
             <div className="flex items-center gap-3">
-              <Ring value={dashboard?.ultimos7 ?? 0} max={TREINOS_SEMANA} color={ACCENT}>
+              <Ring value={dashboard?.ultimos7 ?? 0} max={treinosDaSemana} color={ACCENT}>
                 <span className="text-[#f0ece4] font-display">{dashboard?.ultimos7 ?? 0}</span>
               </Ring>
               <div className="text-xs text-[#888] leading-tight">
-                de <span className="text-[#aaa] font-bold">{TREINOS_SEMANA}</span> treinos
+                de <span className="text-[#aaa] font-bold">{treinosDaSemana}</span> treinos
               </div>
             </div>
           </button>

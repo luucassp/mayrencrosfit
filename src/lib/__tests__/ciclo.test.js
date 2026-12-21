@@ -12,13 +12,78 @@ describe("isoLocal", () => {
 });
 
 describe("todosDias", () => {
-  it("ciclo tem 96 dias de treino (jul+ago+set+out, 16 semanas x 6 dias)", () => {
-    expect(todosDias()).toHaveLength(96);
+  it("ciclo tem 121 dias de treino (19 semanas x 6 dias + a semana de retomada, que tem 7)", () => {
+    expect(todosDias()).toHaveLength(121);
   });
 
   it("datas em ordem crescente", () => {
     const datas = todosDias().map((d) => d.date);
     expect([...datas].sort()).toEqual(datas);
+  });
+
+  // As datas dos ciclos são escritas à mão, então dow/num podem sair do calendário
+  // real sem que nada quebre em runtime — a Home mostraria "QUA 15" numa quinta.
+  it("dow e num batem com o calendário real em todos os dias", () => {
+    const DOWS = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+    const divergentes = todosDias()
+      .map((d) => {
+        const [ano, mes, dia] = d.date.split("-").map(Number);
+        const real = new Date(ano, mes - 1, dia);
+        const dowReal = DOWS[real.getDay()];
+        const numReal = String(dia).padStart(2, "0");
+        return d.dow === dowReal && d.num === numReal
+          ? null
+          : `${d.date}: tem ${d.dow} ${d.num}, deveria ser ${dowReal} ${numReal}`;
+      })
+      .filter(Boolean);
+    expect(divergentes).toEqual([]);
+  });
+
+  // A segunda é descanso total em todo o programa, com uma exceção: a semana de
+  // retomada de 21–27/12 treina os 7 dias. Se outra segunda aparecer, é engano.
+  it("a única segunda com treino é a da semana de retomada (21/12)", () => {
+    const segundas = todosDias()
+      .filter((d) => {
+        const [ano, mes, dia] = d.date.split("-").map(Number);
+        return new Date(ano, mes - 1, dia).getDay() === 1;
+      })
+      .map((d) => d.date);
+    expect(segundas).toEqual(["2026-12-21"]);
+  });
+});
+
+describe("semana de retomada (21–27/12, vinda do planejamento do Sergio)", () => {
+  it("tem os 7 dias programados, sem descanso", () => {
+    const semana = semanaPorData("2026-12-21");
+    expect(semana?.dias).toHaveLength(7);
+    expect(semana?.descanso).toBeNull();
+  });
+
+  it("segunda 21/12 abre a semana com o bloco de empurrar", () => {
+    const dia = diaPorData("2026-12-21");
+    expect(dia?.dow).toBe("SEG");
+    expect(dia?.title).toBe("Empurrar + motor");
+  });
+
+  it("todo WOD da semana traz tabela de escalas com os 4 níveis", () => {
+    const niveis = ["RX+", "RX", "Intermediário", "Iniciante"];
+    for (const dia of semanaPorData("2026-12-21").dias) {
+      const wod = dia.blocks.find((b) => b.titulo?.startsWith("WOD"));
+      expect(wod, `${dia.date} não tem bloco de WOD`).toBeTruthy();
+      expect(wod.escalas?.map(([n]) => n), `escalas de ${dia.date}`).toEqual(niveis);
+    }
+  });
+
+  it("não usa bar muscle-up nem corda, que estão fora nessa semana", () => {
+    const texto = JSON.stringify(semanaPorData("2026-12-21").dias).toLowerCase();
+    expect(texto).not.toContain("muscle-up");
+    expect(texto).not.toContain("double-under");
+  });
+
+  it("tem corrida em todos os dias", () => {
+    for (const dia of semanaPorData("2026-12-21").dias) {
+      expect(JSON.stringify(dia).toLowerCase(), dia.date).toContain("corrida");
+    }
   });
 });
 
@@ -76,8 +141,16 @@ describe("proximoDia", () => {
     expect(proximoDia("2026-10-04")?.date).toBe("2026-10-06");
   });
 
+  it("a ponte entre outubro e dezembro encadeia por cima das 7 semanas sem programação", () => {
+    expect(proximoDia("2026-11-01")?.date).toBe("2026-12-21");
+  });
+
+  it("a virada de ano encadeia normalmente", () => {
+    expect(proximoDia("2026-12-31")?.date).toBe("2027-01-01");
+  });
+
   it("após o último dia não há próximo", () => {
-    expect(proximoDia("2026-11-01")).toBeNull();
+    expect(proximoDia("2027-01-17")).toBeNull();
   });
 });
 
@@ -159,13 +232,15 @@ describe("mesDoCiclo", () => {
 });
 
 describe("mesesDisponiveis", () => {
-  it("lista julho a novembro de 2026 em ordem", () => {
+  it("lista os meses com dias programados, em ordem — sem novembro inteiro vazio", () => {
     expect(mesesDisponiveis()).toEqual([
       { ano: 2026, mes: 6 },
       { ano: 2026, mes: 7 },
       { ano: 2026, mes: 8 },
       { ano: 2026, mes: 9 },
-      { ano: 2026, mes: 10 },
+      { ano: 2026, mes: 10 }, // só o dia 01/11, fecho do ciclo de outubro
+      { ano: 2026, mes: 11 },
+      { ano: 2027, mes: 0 },
     ]);
   });
 });

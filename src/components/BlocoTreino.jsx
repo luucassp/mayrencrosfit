@@ -1,5 +1,9 @@
-// Renderiza um bloco de treino ({ titulo, extra?, itens?, texto? } ou { nota }).
-// Compartilhado entre o Ciclo e a Biblioteca de WODs.
+// Renderiza um bloco de treino ({ titulo, extra?, itens?, texto?, escalas? }
+// ou { nota }). Compartilhado entre o Ciclo e a Biblioteca de WODs.
+//
+// `escalas` é uma lista de pares [nível, ajuste] — ex.: [["RX", "22,5/15kg"]] —
+// renderizada como tabela abaixo do WOD, pra saber o que escalar sem precisar
+// perguntar no box.
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -60,6 +64,25 @@ export default function BlocoTreino({ blk, cor = ACCENT }) {
             </li>
           ))}
         </ul>
+      )}
+
+      {blk.escalas && blk.escalas.length > 0 && (
+        <table style={{ width: "100%", borderCollapse: "collapse", marginTop: 10, fontSize: 13 }}>
+          <thead>
+            <tr>
+              <th style={{ textAlign: "left", padding: "5px 8px 5px 0", color: ACC2, fontWeight: 600, borderBottom: "1px solid #2c2c31", width: "34%" }}>Nível</th>
+              <th style={{ textAlign: "left", padding: "5px 0", color: ACC2, fontWeight: 600, borderBottom: "1px solid #2c2c31" }}>Ajuste</th>
+            </tr>
+          </thead>
+          <tbody>
+            {blk.escalas.map(([nivel, ajuste]) => (
+              <tr key={nivel}>
+                <td style={{ padding: "5px 8px 5px 0", borderBottom: "1px solid #1a1a1a", verticalAlign: "top", fontWeight: 600 }}>{nivel}</td>
+                <td style={{ padding: "5px 0", borderBottom: "1px solid #1a1a1a", verticalAlign: "top", color: "#c8cad2" }}>{ajuste}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
 
       {timerAberto && createPortal(<BoxTimer blk={blk} cor={cor} onFechar={() => setTimerAberto(false)} />, document.body)}

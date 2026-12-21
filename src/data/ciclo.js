@@ -3,18 +3,21 @@
 // de hoje (o mês em curso; se estiver num intervalo sem mês definido, o próximo já programado;
 // se não houver nenhum à frente, o último). Nada pra atualizar à mão ao virar o mês.
 // Pra adicionar um novo mês: criar cicloMesX.js exportando SEMANAS_MESX + INFO_MESX
-// ({ ciclo, periodo, inicio, fim }) no mesmo formato dos demais, e listar em CICLOS abaixo.
+// ({ ciclo, periodo, inicio, fim } e, opcionalmente, `rodape` quando as regras do mês
+// fogem do padrão) no mesmo formato dos demais, e listar em CICLOS abaixo.
 
 import { SEMANAS_JULHO, INFO_JULHO } from "./cicloJulho.js";
 import { SEMANAS_AGOSTO, INFO_AGOSTO } from "./cicloAgosto.js";
 import { SEMANAS_SETEMBRO, INFO_SETEMBRO } from "./cicloSetembro.js";
 import { SEMANAS_OUTUBRO, INFO_OUTUBRO } from "./cicloOutubro.js";
+import { SEMANAS_DEZEMBRO, INFO_DEZEMBRO } from "./cicloDezembro.js";
 
 const CICLOS = [
   { semanas: SEMANAS_JULHO, info: INFO_JULHO },
   { semanas: SEMANAS_AGOSTO, info: INFO_AGOSTO },
   { semanas: SEMANAS_SETEMBRO, info: INFO_SETEMBRO },
   { semanas: SEMANAS_OUTUBRO, info: INFO_OUTUBRO },
+  { semanas: SEMANAS_DEZEMBRO, info: INFO_DEZEMBRO },
 ];
 
 export const CICLO = CICLOS.flatMap((c) => c.semanas);
@@ -42,7 +45,7 @@ export const CICLO_INFO = {
   periodo: ativo.periodo,
   coach: "Coach Sergio · CF-L4",
   estilo: "Estilo Cross do Brasil",
-  rodape: "Preparação competitiva RX · Sessões principais de 90–120 min · Segunda descanso e domingo recuperação · Clean e Snatch separados · Sem argolas — muscle-up sempre na barra fixa",
+  rodape: ativo.rodape ?? "Preparação competitiva RX · Sessões principais de 90–120 min · Segunda descanso e domingo recuperação · Clean e Snatch separados · Sem argolas — muscle-up sempre na barra fixa",
   tags: [
     { id: "lpo", label: "LPO", cor: "#4d9fff" },
     { id: "gin", label: "Ginástica", cor: "#ff5d7a" },
