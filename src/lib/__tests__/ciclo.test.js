@@ -12,8 +12,8 @@ describe("isoLocal", () => {
 });
 
 describe("todosDias", () => {
-  it("ciclo tem 120 dias de treino (jul+ago+set+out+dez, 20 semanas x 6 dias)", () => {
-    expect(todosDias()).toHaveLength(120);
+  it("ciclo tem 121 dias de treino (19 semanas x 6 dias + a semana de retomada, que tem 7)", () => {
+    expect(todosDias()).toHaveLength(121);
   });
 
   it("datas em ordem crescente", () => {
@@ -39,12 +39,51 @@ describe("todosDias", () => {
     expect(divergentes).toEqual([]);
   });
 
-  it("nenhum dia cai numa segunda (descanso total do programa)", () => {
-    const segundas = todosDias().filter((d) => {
-      const [ano, mes, dia] = d.date.split("-").map(Number);
-      return new Date(ano, mes - 1, dia).getDay() === 1;
-    });
-    expect(segundas).toEqual([]);
+  // A segunda é descanso total em todo o programa, com uma exceção: a semana de
+  // retomada de 21–27/12 treina os 7 dias. Se outra segunda aparecer, é engano.
+  it("a única segunda com treino é a da semana de retomada (21/12)", () => {
+    const segundas = todosDias()
+      .filter((d) => {
+        const [ano, mes, dia] = d.date.split("-").map(Number);
+        return new Date(ano, mes - 1, dia).getDay() === 1;
+      })
+      .map((d) => d.date);
+    expect(segundas).toEqual(["2026-12-21"]);
+  });
+});
+
+describe("semana de retomada (21–27/12, vinda do planejamento do Sergio)", () => {
+  it("tem os 7 dias programados, sem descanso", () => {
+    const semana = semanaPorData("2026-12-21");
+    expect(semana?.dias).toHaveLength(7);
+    expect(semana?.descanso).toBeNull();
+  });
+
+  it("segunda 21/12 abre a semana com o bloco de empurrar", () => {
+    const dia = diaPorData("2026-12-21");
+    expect(dia?.dow).toBe("SEG");
+    expect(dia?.title).toBe("Empurrar + motor");
+  });
+
+  it("todo WOD da semana traz tabela de escalas com os 4 níveis", () => {
+    const niveis = ["RX+", "RX", "Intermediário", "Iniciante"];
+    for (const dia of semanaPorData("2026-12-21").dias) {
+      const wod = dia.blocks.find((b) => b.titulo?.startsWith("WOD"));
+      expect(wod, `${dia.date} não tem bloco de WOD`).toBeTruthy();
+      expect(wod.escalas?.map(([n]) => n), `escalas de ${dia.date}`).toEqual(niveis);
+    }
+  });
+
+  it("não usa bar muscle-up nem corda, que estão fora nessa semana", () => {
+    const texto = JSON.stringify(semanaPorData("2026-12-21").dias).toLowerCase();
+    expect(texto).not.toContain("muscle-up");
+    expect(texto).not.toContain("double-under");
+  });
+
+  it("tem corrida em todos os dias", () => {
+    for (const dia of semanaPorData("2026-12-21").dias) {
+      expect(JSON.stringify(dia).toLowerCase(), dia.date).toContain("corrida");
+    }
   });
 });
 
@@ -103,7 +142,7 @@ describe("proximoDia", () => {
   });
 
   it("a ponte entre outubro e dezembro encadeia por cima das 7 semanas sem programação", () => {
-    expect(proximoDia("2026-11-01")?.date).toBe("2026-12-22");
+    expect(proximoDia("2026-11-01")?.date).toBe("2026-12-21");
   });
 
   it("a virada de ano encadeia normalmente", () => {

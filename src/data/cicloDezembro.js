@@ -4,16 +4,25 @@
 // Sem argolas na academia: muscle-up sempre na barra fixa (bar MU); dip vira flexão fechada ou DB floor press.
 // Ver ciclo.js para o CICLO_INFO ativo e a concatenação de todos os meses.
 //
-// Duas diferenças em relação aos ciclos anteriores, ambas propositais:
+// Três diferenças em relação aos ciclos anteriores, todas propositais:
 //
 // 1. A progressão é Retomada → Volume → Intensidade → Pico + Testes, em vez do
 //    habitual Volume → Intensidade → Pico → Deload. Houve ~7 semanas sem
 //    programação entre 02/11 e 21/12, então a semana 1 reconstrói base em
 //    65–72% antes de subir. Peak de 90% três semanas depois de uma parada
 //    longa é como se machuca.
-// 2. Semanas 1 e 2 têm sessões curtas no Natal (24–25/12) e no Réveillon
-//    (31/12–01/01), com WODs comemorativos no lugar dos lifts pesados.
-//    Horário reduzido de box em feriado é realidade, não exceção.
+// 2. A semana 2 tem sessões curtas no Réveillon (31/12–01/01), com WODs
+//    comemorativos no lugar dos lifts pesados. Horário reduzido de box em
+//    feriado é realidade, não exceção.
+// 3. A SEMANA 1 (21–27/12) tem 7 dias, com treino na segunda, e segue regras
+//    próprias trazidas do planejamento do Sergio: sem argolas, sem bar
+//    muscle-up e sem corda; Ski erg trocado por Echo Bike ou remo; corrida
+//    todo dia; Clean e Snatch em dias separados; deadlift só no sábado; e
+//    elementos de Hyrox (trenó, farmer carry, sandbag). Cada WOD traz tabela
+//    de escalas (RX+/RX/Intermediário/Iniciante) no campo `escalas`.
+//    As semanas 2 a 4 ainda seguem o padrão antigo — segunda de descanso,
+//    com bar muscle-up e double-under. Alinhar o resto do mês a essas regras
+//    novas é um trabalho que ficou em aberto, por escolha.
 //
 // As % usam como base os números de outubro (3RM Back Squat da S3, singles de
 // Snatch e C&J da S3). Depois da parada, trate-os como teto — se a barra subir
@@ -21,115 +30,224 @@
 
 export const INFO_DEZEMBRO = {
   ciclo: "Ciclo Dezembro 2026",
-  periodo: "22/12 – 17/01",
-  inicio: "2026-12-22",
+  periodo: "21/12 – 17/01",
+  inicio: "2026-12-21",
   fim: "2027-01-17",
+  rodape:
+    "Retomada depois de 7 semanas parado · Semana 1: 7 dias, ~60 min por sessão, RPE 6–7, corrida todo dia, sem bar muscle-up nem corda · Semanas 2–4: segunda de descanso · Clean e Snatch em dias separados · Deadlift só no sábado · Sem argolas",
 };
 
 export const SEMANAS_DEZEMBRO = [
   {
     id: "dez-s1",
     titulo: "Semana 1 · Retomada",
-    sub: "22–27/12 · Cargas 65–72% · Reconstruir base depois da parada · Natal com sessões curtas",
-    descanso: "SEG 28/12 — Descanso total",
+    sub: "21–27/12 · Cargas 65–72% · RPE 6–7, deixe 3–4 reps na reserva · ~60 min por sessão · Corrida todo dia",
+    descanso: null,
     dias: [
+      {
+        date: "2026-12-21",
+        dow: "SEG",
+        num: "21",
+        title: "Empurrar + motor",
+        subtitle: "Strict Press · Push Press · Corrida + remo",
+        blocks: [
+          { titulo: "Mobilidade · 3 min", itens: ["Rotação torácica no chão — 1 min", "Alongamento de peitoral na parede — 1 min", "Dislocate com PVC — 1 min"] },
+          { titulo: "Aquecimento específico · 8 min", itens: ["2 voltas: 200m corrida leve + 10 PVC press + 10 air squat + 10 escápula na barra", "Progressão na barra vazia: 5 strict press + 5 push press + 5 push jerk x2"] },
+          {
+            titulo: "Força · Strict Press + Push Press · 18 min",
+            texto: "Strict Press 4x6 @ 65% · descanso 2min",
+            itens: ["Push Press 4x4 @ 70% do PP · descanso 2min", "Foco: tronco firme, cotovelo à frente na pegada, barra sobe em linha reta"],
+          },
+          {
+            titulo: "WOD · RETOMADA",
+            extra: "4 rounds for time · cap 18",
+            itens: ["400m corrida", "12 DB push press 22,5/15kg", "15 cal remo", "10 burpee"],
+            escalas: [
+              ["RX+", "22,5/15kg + 12 burpee over DB"],
+              ["RX", "22,5/15kg"],
+              ["Intermediário", "17,5/10kg · 12 cal"],
+              ["Iniciante", "12,5/7,5kg · 300m · 10 cal · 6 burpee"],
+            ],
+          },
+          { nota: "Estratégia: ritmo de 70–75%, cada round em 3:30–4:00. A corrida não é sprint — é pra recuperar do bloco de ombro." },
+          { titulo: "Desaquecimento", texto: "5 min Echo Bike leve + alongamento de ombro e tríceps" },
+        ],
+      },
       {
         date: "2026-12-22",
         dow: "TER",
         num: "22",
-        title: "T2B + Back Squat + AMRAP 12",
-        subtitle: "Volta ao agachamento · Core",
+        title: "Agachamento + ginástica",
+        subtitle: "Back Squat · T2B · C2B",
         blocks: [
-          { titulo: "Mobilidade · 5 min", texto: "Quadril, tornozelo, torácica — mais longa que o normal, o corpo está frio de semanas" },
-          { titulo: "Aquecimento · 10 min", extra: "3 rounds", itens: ["10 cal bike leve", "10 air squat + 5 goblet squat", "8 hollow rock + 5 kip swing"] },
-          { titulo: "Skill · 10 min", texto: "T2B — EMOM 8: 6–8 reps unbroken (2 a menos que em outubro, de propósito)" },
-          { titulo: "Força · 16 min", texto: "Back Squat 4x6 @ 68% · descanso 2min" },
-          { titulo: "WOD · AMRAP 12", itens: ["10 wall ball 9/6kg", "8 box step-up 24/20\"", "6 DB hang power clean 22,5/15kg"] },
-          { nota: "Primeiro dia de volta: step-up no lugar de box jump pra poupar tendão. Termine achando que dava pra fazer mais." },
+          { titulo: "Mobilidade · 3 min", itens: ["Cossack squat — 1 min", "Couch stretch — 1 min por perna"] },
+          { titulo: "Aquecimento específico · 8 min", itens: ["3 voltas: 200m corrida + 10 goblet squat leve + 8 kip swing + 5 pull-up estrito", "Back Squat: barra vazia x10, 40% x5, 55% x3"] },
+          {
+            titulo: "Força · Back Squat + skill · 20 min",
+            texto: "Back Squat 5x5 @ 65–70% · tempo 3-1-1-0 · descanso 2min30",
+            itens: ["Skill EMOM 10: ímpar 5–8 T2B · par 3–6 C2B (qualidade, sem falha)"],
+          },
+          {
+            titulo: "WOD · SILENT NIGHT",
+            extra: "AMRAP 14",
+            itens: ["200m corrida", "10 T2B", "15 wall ball 9/6kg", "8 C2B"],
+            escalas: [
+              ["RX+", "12 T2B · 10 C2B · 9/6kg"],
+              ["RX", "Como prescrito"],
+              ["Intermediário", "Hanging knee raise · pull-up com kip · 6/4kg"],
+              ["Iniciante", "Knee raise no chão · ring row · 4kg · 150m"],
+            ],
+          },
+          { nota: "Estratégia: alvo de 5–6 rounds. Quebre T2B e C2B em séries pequenas desde o round 1 (ex.: 5+5 / 4+4)." },
+          { titulo: "Desaquecimento", texto: "Pigeon stretch 2 min por lado + respiração 2 min" },
         ],
       },
       {
         date: "2026-12-23",
         dow: "QUA",
         num: "23",
-        title: "Power Snatch técnico + WOD curto",
-        subtitle: "LPO leve · Reaprender a barra",
+        title: "Snatch",
+        subtitle: "Técnica · Ciclismo leve",
         blocks: [
-          { titulo: "Mobilidade · 5 min", texto: "Overhead, punho, quadril" },
-          { titulo: "Aquecimento · 10 min", extra: "3 rounds", itens: ["150m remo", "5 muscle snatch barra vazia", "5 OHS + 5 snatch balance leve"] },
-          { titulo: "LPO · 18 min", texto: "Power Snatch 6x3 @ 65% — foco em posição, não em carga" },
-          { titulo: "WOD · AMRAP 10", itens: ["8 power snatch 38/26kg", "10 T2B", "200m corrida"] },
-          { nota: "Carga baixa de propósito. A técnica de snatch é a primeira coisa que some numa parada longa e a primeira que volta." },
+          { titulo: "Mobilidade · 3 min", itens: ["Overhead squat com PVC — 1 min", "Mobilidade de punho e tornozelo — 2 min"] },
+          { titulo: "Aquecimento específico · 8 min", itens: ["2 voltas: 300m corrida + 10 OHS com PVC + 5 burpee", "Burgener warm-up com barra vazia x2"] },
+          {
+            titulo: "LPO · Snatch técnico · 20 min",
+            texto: "Snatch Balance 4x3 @ 50–60% do snatch",
+            itens: ["EMOM 12: 2 hang power snatch → 1 snatch (agachado) @ 60–70%", "Foco: extensão completa e puxada rápida pra baixo da barra"],
+          },
+          {
+            titulo: "WOD · ESTRELA",
+            extra: "For time · cap 16",
+            itens: ["600m corrida", "21-15-9: power snatch 40/27,5kg + burpee over bar", "600m corrida"],
+            escalas: [
+              ["RX+", "50/35kg"],
+              ["RX", "40/27,5kg"],
+              ["Intermediário", "30/20kg · burpee lateral"],
+              ["Iniciante", "Hang power snatch com DB 15/10kg · 400m"],
+            ],
+          },
+          { nota: "Estratégia: saia rápido no 21 — 7-7-7 nos snatches. Burpee no mesmo ritmo do começo ao fim. Tempo-alvo de 11 a 13 min." },
+          { titulo: "Desaquecimento", texto: "Remo leve 4 min + alongamento de posterior" },
         ],
       },
       {
         date: "2026-12-24",
         dow: "QUI",
         num: "24",
-        title: "Véspera de Natal — sessão curta",
-        subtitle: "Engine · 35 min no total",
+        title: "Motor · Hyrox",
+        subtitle: "Intervalos aeróbicos · Trenó",
         blocks: [
-          { titulo: "Mobilidade · 3 min", texto: "Livre" },
-          { titulo: "Aquecimento · 6 min", itens: ["3 min bike progressiva", "10 air squat + 10 push-up"] },
-          { titulo: "WOD · AMRAP 16", extra: "ritmo conversável", itens: ["12 cal remo", "9 burpee", "6 KB swing 24/16kg"] },
-          { titulo: "Core · 5 min", texto: "3 rounds: 20s plank + 10 sit-up" },
-          { nota: "Dá pra entrar e sair do box em 35 min. Hoje o treino não é o evento principal do dia." },
+          { titulo: "Mobilidade · 3 min", itens: ["World's greatest stretch — 2 min", "Panturrilha na parede — 1 min"] },
+          { titulo: "Aquecimento específico · 8 min", itens: ["5 min de Echo Bike progressivo", "2 voltas: 10m sled push leve + 10 wall ball + 100m corrida"] },
+          { titulo: "Sem bloco de força", texto: "Hoje o trabalho é o motor: Z3–Z4 controlado, sem estourar." },
+          {
+            titulo: "WOD · VÉSPERA",
+            extra: "4 rounds · 4 min de trabalho / 2 min de descanso",
+            itens: [
+              "Round ímpar: 400m corrida + 2x15m sled push (peso de prova Hyrox) + cal Echo Bike até o fim do tempo",
+              "Round par: 400m corrida + 20m farmer carry 2x24/16kg + cal remo até o fim do tempo",
+            ],
+            escalas: [
+              ["RX+", "Trenó peso Pro"],
+              ["RX", "Trenó peso Open"],
+              ["Intermediário", "Trenó −20kg · farmer 2x20/12kg"],
+              ["Iniciante", "Trenó leve · 300m · farmer 2x16/10kg"],
+            ],
+          },
+          { nota: "Estratégia: anote as calorias de cada round. A meta é manter a mesma pontuação nos 4 rounds — variação de no máximo 2 cal." },
+          { titulo: "Desaquecimento", texto: "10 min de caminhada ou bike leve + mobilidade de quadril" },
         ],
       },
       {
         date: "2026-12-25",
         dow: "SEX",
         num: "25",
-        title: "\"12 Dias de Natal\"",
-        subtitle: "WOD comemorativo · Clássico de box",
+        title: "Clean & Jerk · Natal",
+        subtitle: "Opcional com família/amigos · Formato festivo",
         blocks: [
-          { titulo: "Mobilidade · 5 min", texto: "Ombro, quadril, punho" },
-          { titulo: "Aquecimento · 8 min", extra: "2 rounds", itens: ["200m corrida", "10 air squat + 8 push-up", "10 KB swing leve"] },
+          { titulo: "Mobilidade · 3 min", itens: ["Front rack com banda — 1 min", "Mobilidade de quadril 90/90 — 2 min"] },
+          { titulo: "Aquecimento específico · 8 min", itens: ["2 voltas: 200m corrida + 5 muscle clean + 5 front squat + 5 push jerk com barra vazia", "Clean pull + hang power clean x3 subindo até 50%"] },
           {
-            titulo: "WOD · \"12 Dias de Natal\" · For time",
-            extra: "cap 35 · estilo contagem crescente, igual à música",
-            itens: [
-              "1 bar muscle-up (ou 2 C2B)",
-              "2 thruster 43/30kg",
-              "3 burpee over bar",
-              "4 pull-up",
-              "5 KB swing 24/16kg",
-              "6 box jump 24/20\"",
-              "7 wall ball 9/6kg",
-              "8 T2B",
-              "9 push press 43/30kg",
-              "10 cal remo",
-              "11 double-under",
-              "12 air squat",
+            titulo: "LPO · Clean & Jerk · 15 min",
+            texto: "Clean & Jerk complexo @ 65–70% — EMOM 10",
+            itens: ["1 power clean + 1 hang clean + 1 jerk por minuto", "Foco: receber o clean firme e fazer o dip do jerk na vertical"],
+          },
+          {
+            titulo: "WOD · 25/12",
+            extra: "5 rounds for time · cap 20 · 25 reps por round",
+            itens: ["250m corrida", "5 clean & jerk 60/40kg", "10 wall ball 9/6kg", "10 box jump-over 60/50cm"],
+            escalas: [
+              ["RX+", "70/47,5kg"],
+              ["RX", "60/40kg"],
+              ["Intermediário", "45/30kg · step-over"],
+              ["Iniciante", "DB C&J 15/10kg · 200m · step-up 50/40cm"],
             ],
           },
-          { nota: "Round 1 = movimento 1. Round 2 = movimentos 2 e 1. Round 3 = 3, 2, 1. E assim até o 12 — termina com os 12 de volta ao 1, igual à música. Feliz Natal 🎄" },
+          { nota: "Estratégia: C&J em singles, toque e solte. Rounds em ~3:30. Em dupla: um corre, o outro executa, e trocam." },
+          { titulo: "Desaquecimento", texto: "Alongamento livre de 5 min. Bom Natal! 🎄" },
         ],
       },
       {
         date: "2026-12-26",
         dow: "SÁB",
         num: "26",
-        title: "Deadlift + chipper moderado",
-        subtitle: "Cadeia posterior · Volume controlado",
+        title: "Deadlift + longo",
+        subtitle: "Força de posterior · Chipper estilo Hyrox",
         blocks: [
-          { titulo: "Mobilidade · 5 min", texto: "Isquios, glúteo, lombar" },
-          { titulo: "Aquecimento · 10 min", extra: "3 rounds", itens: ["200m corrida", "10 good morning barra vazia", "10 KB deadlift + 8 RDL leve"] },
-          { titulo: "Força · 16 min", texto: "Deadlift 4x6 @ 65% · descanso 2min" },
-          { titulo: "WOD · For time", extra: "cap 16", itens: ["40 box step-up 24/20\"", "30 KB swing 24/16kg", "20 alternating DB snatch 22,5/15kg", "10 burpee over DB"] },
-          { nota: "65% no deadlift depois de semanas parado já é bastante — a lombar é o que mais perde condicionamento numa pausa." },
+          { titulo: "Mobilidade · 3 min", itens: ["Hamstring floss — 1 min", "Hip hinge com PVC — 1 min", "Glute bridge — 1 min"] },
+          { titulo: "Aquecimento específico · 8 min", itens: ["3 voltas: 200m corrida + 10 good morning com barra + 10 KB swing leve", "Deadlift: 40% x5, 55% x3, 65% x2"] },
+          {
+            titulo: "Força · Deadlift · 20 min",
+            texto: "Deadlift 5x4 @ 65–72% · descanso 2min30",
+            itens: ["Acessório 3x10: DB RDL 2x22,5/15kg (dia do DB deadlift)"],
+          },
+          {
+            titulo: "WOD · BOXING DAY",
+            extra: "For time · cap 32",
+            itens: [
+              "1000m corrida",
+              "50 cal remo",
+              "40m sandbag lunge 20/10kg",
+              "30 DB deadlift 2x22,5/15kg",
+              "20m sled pull",
+              "40 wall ball 9/6kg",
+              "1000m corrida",
+            ],
+            escalas: [
+              ["RX+", "Sandbag 30/20kg · 60 wall ball"],
+              ["RX", "Como prescrito"],
+              ["Intermediário", "DB 2x17,5/10kg · 40 cal · 30 wall ball"],
+              ["Iniciante", "600m · 30 cal · sandbag 10/5kg · DB 2x12,5/7,5kg"],
+            ],
+          },
+          { nota: "Estratégia: corrida 1 em ritmo de prova de 5km; a corrida 2 é pra esvaziar. Quebre as wall ball em 4x10 com 5 respirações entre as séries." },
+          { titulo: "Desaquecimento", texto: "Rolo em posterior e glúteo, 5 min" },
         ],
       },
       {
         date: "2026-12-27",
         dow: "DOM",
         num: "27",
-        title: "Z2 longo",
-        subtitle: "Endurance · Base aeróbica",
+        title: "Aeróbico regenerativo",
+        subtitle: "Z2 · Mobilidade",
         blocks: [
-          { titulo: "Mobilidade · 3 min", texto: "Livre — pontos mais doloridos da semana" },
-          { titulo: "WOD · 40 min contínuo", extra: "tudo em Z2, conversável", itens: ["15 min corrida", "15 min remo", "10 min Echo Bike"] },
-          { nota: "Nada de intervalado nessa primeira semana — só base. Se não conseguir falar frases inteiras, está rápido demais." },
+          { titulo: "Mobilidade · 5 min", texto: "Fluxo livre de mobilidade" },
+          { titulo: "Aquecimento", texto: "Caminhada rápida de 5 min" },
+          { titulo: "Sem força", texto: "Dia de recuperação ativa." },
+          {
+            titulo: "WOD · Z2 DOMINGO",
+            extra: "35–45 min contínuos",
+            itens: ["15 min corrida leve (dá pra conversar)", "15 min Echo Bike ou remo", "5–10 min caminhada inclinada ou corrida leve"],
+            escalas: [
+              ["RX+", "45 min"],
+              ["RX", "40 min"],
+              ["Intermediário", "35 min"],
+              ["Iniciante", "25–30 min, com caminhada se precisar"],
+            ],
+          },
+          { nota: "Estratégia: FC em 60–70% da máxima. Se a FC subir, diminua o ritmo. Hoje não é treino de esforço." },
+          { titulo: "Desaquecimento", texto: "Alongamento completo de 10 min. Sono e hidratação pra semana 2." },
         ],
       },
     ],
