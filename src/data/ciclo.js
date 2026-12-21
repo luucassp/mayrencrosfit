@@ -9,12 +9,14 @@ import { SEMANAS_JULHO, INFO_JULHO } from "./cicloJulho.js";
 import { SEMANAS_AGOSTO, INFO_AGOSTO } from "./cicloAgosto.js";
 import { SEMANAS_SETEMBRO, INFO_SETEMBRO } from "./cicloSetembro.js";
 import { SEMANAS_OUTUBRO, INFO_OUTUBRO } from "./cicloOutubro.js";
+import { SEMANAS_DEZEMBRO, INFO_DEZEMBRO } from "./cicloDezembro.js";
 
 const CICLOS = [
   { semanas: SEMANAS_JULHO, info: INFO_JULHO },
   { semanas: SEMANAS_AGOSTO, info: INFO_AGOSTO },
   { semanas: SEMANAS_SETEMBRO, info: INFO_SETEMBRO },
   { semanas: SEMANAS_OUTUBRO, info: INFO_OUTUBRO },
+  { semanas: SEMANAS_DEZEMBRO, info: INFO_DEZEMBRO },
 ];
 
 export const CICLO = CICLOS.flatMap((c) => c.semanas);
