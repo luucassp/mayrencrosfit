@@ -86,14 +86,8 @@ const iconProps = {
 const TargetIcon = () => (
   <svg {...iconProps}><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></svg>
 );
-const AwardIcon = () => (
-  <svg {...iconProps}><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>
-);
 const FlameIcon = () => (
   <svg {...iconProps}><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
-);
-const CalendarIcon = () => (
-  <svg {...iconProps}><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18M8 2v4M16 2v4" /></svg>
 );
 const TrendingUpIcon = () => (
   <svg {...iconProps}><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" /><polyline points="16 7 22 7 22 13" /></svg>
@@ -269,13 +263,44 @@ export default function Home({ user, token, onVerCiclo, onVerBiblioteca, onVerEv
           className="mb-6"
         >
           {!diaHoje ? (
-            <div className={`${cardCls} flex items-center justify-between`}>
-              <div>
-                <div className="text-[10px] font-mono text-[#666] tracking-widest">HOJE</div>
-                <div className="text-xl font-bold mt-1">Dia de descanso 💤</div>
-                <div className="text-sm text-[#666] mt-2">Descanso total — recuperar pra semana que vem.</div>
+            // Em dia de descanso o hero também aponta o próximo treino: era a
+            // única coisa que o antigo card PRÓXIMO dizia, e aqui ela aparece
+            // no momento em que faz falta, em vez de ocupar espaço todo dia.
+            <div className={cardCls}>
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-mono text-[#666] tracking-widest">HOJE</div>
+                  <div className="text-xl font-bold mt-1">Dia de descanso 💤</div>
+                  <div className="text-sm text-[#666] mt-2">Descanso total — recuperar pra próxima sessão.</div>
+                </div>
+                <div className="text-4xl shrink-0">😌</div>
               </div>
-              <div className="text-4xl">😌</div>
+
+              {proximo ? (
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#1f1f1f] pt-4">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono text-[#666] tracking-widest">
+                      PRÓXIMO · {proximo.dow} {proximo.num}
+                    </div>
+                    <div className="mt-1 truncate text-sm font-bold">{proximo.title}</div>
+                  </div>
+                  <button
+                    onClick={() => onAbrirDia(proximo.date)}
+                    className="shrink-0 cursor-pointer rounded-xl border px-4 py-2 text-sm font-bold transition-all duration-150 hover:opacity-80 active:scale-95"
+                    style={{ borderColor: `${ACCENT}55`, color: ACCENT }}
+                  >
+                    Ver treino →
+                  </button>
+                </div>
+              ) : (
+                <div className="mt-5 border-t border-[#1f1f1f] pt-4 text-sm text-[#666]">
+                  Ciclo encerrado —{" "}
+                  <button onClick={onVerCiclo} className="cursor-pointer underline" style={{ color: ACCENT }}>
+                    ver o calendário
+                  </button>
+                  .
+                </div>
+              )}
             </div>
           ) : (
             <div
@@ -311,7 +336,11 @@ export default function Home({ user, token, onVerCiclo, onVerBiblioteca, onVerEv
           <FocoTreino historico={historico} />
         </motion.div>
 
-        {/* Grid 2x2 de stats */}
+        {/* Stats que o painel acima não cobre. TOTAL saiu porque o Hero já dá
+            os últimos 30 dias, que é um número mais acionável (o acumulado
+            segue na Evolução); PRÓXIMO saiu porque virou parte do hero de
+            descanso. Sobraram os dois que nada mais mostra: a meta da semana
+            corrente e a sequência. */}
         <motion.div
           initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.15 }}
           className="grid grid-cols-2 gap-3 mb-6"
@@ -333,15 +362,6 @@ export default function Home({ user, token, onVerCiclo, onVerBiblioteca, onVerEv
 
           <button type="button" onClick={onVerEvolucao} className={statCardCls}>
             <div className="flex items-center gap-3 mb-3">
-              <IconBadge><AwardIcon /></IconBadge>
-              <div className="text-[10px] font-mono text-[#666] tracking-widest">TOTAL</div>
-            </div>
-            <div className="text-3xl font-bold font-display">{dashboard?.total ?? 0}</div>
-            <div className="text-xs text-[#666] mt-1">treinos concluídos</div>
-          </button>
-
-          <button type="button" onClick={onVerEvolucao} className={statCardCls}>
-            <div className="flex items-center gap-3 mb-3">
               <IconBadge color="#ff5d3a"><FlameIcon /></IconBadge>
               <div className="text-[10px] font-mono text-[#666] tracking-widest">SEQUÊNCIA</div>
             </div>
@@ -351,23 +371,6 @@ export default function Home({ user, token, onVerCiclo, onVerBiblioteca, onVerEv
             </div>
           </button>
 
-          <button type="button" onClick={proximo ? () => onAbrirDia(proximo.date) : onVerCiclo} className={statCardCls}>
-            <div className="flex items-center gap-3 mb-3">
-              <IconBadge color="#8a8f98"><CalendarIcon /></IconBadge>
-              <div className="text-[10px] font-mono text-[#666] tracking-widest">PRÓXIMO</div>
-            </div>
-            {proximo ? (
-              <>
-                <div className="text-xl font-bold font-display">{proximo.dow} {proximo.num}</div>
-                <div className="text-xs text-[#666] mt-1 truncate">{proximo.title}</div>
-              </>
-            ) : (
-              <>
-                <div className="text-xl font-bold text-[#666]">—</div>
-                <div className="text-xs text-[#666] mt-1">ciclo encerrado</div>
-              </>
-            )}
-          </button>
         </motion.div>
 
         {/* Progressão do exercício principal */}
