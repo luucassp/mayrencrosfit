@@ -52,7 +52,7 @@ describe("adesao30Dias", () => {
   it("hoje, ainda não marcado, é 'hoje' — nunca 'perdido'", () => {
     const hoje = adesao30Dias([], QUARTA).at(-1);
     expect(hoje.date).toBe("2026-12-23");
-    expect(hoje.dia?.title).toBe("Snatch");
+    expect(hoje.dia?.title).toBe("Clean & Jerk + 5 rounds");
     expect(hoje.status).toBe("hoje");
   });
 
@@ -83,7 +83,7 @@ describe("resumo30Dias", () => {
 
 describe("focoDosBlocos", () => {
   it("classifica os blocos de um dia de LPO concluído", () => {
-    // 23/12 é dia de Snatch: tem bloco "LPO · ..." e bloco "WOD · ...".
+    // 23/12 é dia de Clean & Jerk: tem bloco "LPO · ..." e bloco "WOD · ...".
     const foco = Object.fromEntries(focoDosBlocos([{ diaId: "2026-12-23" }]).map((b) => [b.id, b.valor]));
     expect(foco.lpo).toBe(1);
     expect(foco.metcon).toBe(1);

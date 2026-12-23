@@ -20,12 +20,21 @@
 //    todo dia; Clean e Snatch em dias separados; deadlift só no sábado. Cada
 //    WOD traz tabela de escalas (RX+/RX/Intermediário/Iniciante) em `escalas`.
 //
-//    Dois dias dessa semana foram refeitos depois, com a semana já em curso:
+//    Três dias dessa semana foram refeitos depois, com a semana já em curso:
+//
+//    23/12 era Snatch e virou o Clean & Jerk que estava marcado pra sexta.
+//    O Sergio antecipou esse treino porque a academia não abre no Natal, e
+//    o dia aqui acompanha o que ele realmente fez — senão o histórico
+//    guardaria o foco errado. O Snatch saiu desta semana (Clean e Snatch não
+//    dividem o mesmo dia) e volta em 30/12.
+//
 //    24/12 saiu do formato Hyrox (sem trenó nem farmer carry) e virou HSPU +
 //    corrida + handstand walk, pra começar a recuperar o ombro, e sem wall
-//    ball porque já houve wall ball em 22 e 23. 25/12 virou treino de rua:
-//    a academia não abre no Natal. Nenhum dos dois usa barra fixa — a pegada
-//    está sendo poupada.
+//    ball porque já houve wall ball em 22 e 23.
+//
+//    25/12 virou treino de rua, pelo mesmo Natal que moveu o Clean & Jerk.
+//
+//    Nenhum dos três usa barra fixa — a pegada está sendo poupada.
 //    As semanas 2 a 4 ainda seguem o padrão antigo — segunda de descanso,
 //    com bar muscle-up e double-under. Alinhar o resto do mês a essas regras
 //    novas é um trabalho que ficou em aberto, por escolha.
@@ -112,29 +121,36 @@ export const SEMANAS_DEZEMBRO = [
         date: "2026-12-23",
         dow: "QUA",
         num: "23",
-        title: "Snatch",
-        subtitle: "Técnica · Ciclismo leve",
+        title: "Clean & Jerk + 5 rounds",
+        subtitle: "LPO · Metcon com barra",
         blocks: [
-          { titulo: "Mobilidade · 3 min", itens: ["Overhead squat com PVC — 1 min", "Mobilidade de punho e tornozelo — 2 min"] },
-          { titulo: "Aquecimento específico · 8 min", itens: ["2 voltas: 300m corrida + 10 OHS com PVC + 5 burpee", "Burgener warm-up com barra vazia x2"] },
+          { titulo: "Mobilidade · 3 min", itens: ["Front rack com banda — 1 min", "Mobilidade de quadril 90/90 — 2 min"] },
           {
-            titulo: "LPO · Snatch técnico · 20 min",
-            texto: "Snatch Balance 4x3 @ 50–60% do snatch",
-            itens: ["EMOM 12: 2 hang power snatch → 1 snatch (agachado) @ 60–70%", "Foco: extensão completa e puxada rápida pra baixo da barra"],
-          },
-          {
-            titulo: "WOD · ESTRELA",
-            extra: "For time · cap 16",
-            itens: ["600m corrida", "21-15-9: power snatch 40/27,5kg + burpee over bar", "600m corrida"],
-            escalas: [
-              ["RX+", "50/35kg"],
-              ["RX", "40/27,5kg"],
-              ["Intermediário", "30/20kg · burpee lateral"],
-              ["Iniciante", "Hang power snatch com DB 15/10kg · 400m"],
+            titulo: "Aquecimento específico · 8 min",
+            itens: [
+              "2 voltas: 200m corrida + 5 muscle clean + 5 front squat + 5 push jerk com barra vazia",
+              "Clean pull + hang power clean x3, subindo até 50%",
             ],
           },
-          { nota: "Estratégia: saia rápido no 21 — 7-7-7 nos snatches. Burpee no mesmo ritmo do começo ao fim. Tempo-alvo de 11 a 13 min." },
-          { titulo: "Desaquecimento", texto: "Remo leve 4 min + alongamento de posterior" },
+          {
+            titulo: "LPO · Clean & Jerk · 15 min",
+            texto: "Clean & Jerk complexo @ 65–70% — EMOM 10",
+            itens: ["1 power clean + 1 hang clean + 1 jerk por minuto", "Foco: receber o clean firme e fazer o dip do jerk na vertical"],
+          },
+          {
+            titulo: "WOD · VINTE E CINCO",
+            extra: "5 rounds for time · cap 20 · 25 reps por round",
+            itens: ["250m corrida", "5 clean & jerk 60/40kg", "10 wall ball 9/6kg", "10 box jump-over 60/50cm"],
+            escalas: [
+              ["RX+", "70/47,5kg"],
+              ["RX", "60/40kg"],
+              ["Intermediário", "45/30kg · step-over"],
+              ["Iniciante", "DB C&J 15/10kg · 200m · step-up 50/40cm"],
+            ],
+          },
+          { nota: "Estratégia: C&J em singles, toque e solte. Rounds em ~3:30." },
+          { nota: "Este era o treino de sexta 25/12, antecipado pra cá: a academia não abre no Natal. O dia de Snatch que estava aqui saiu desta semana — o próximo é 30/12, já que Clean e Snatch não dividem o mesmo dia." },
+          { titulo: "Desaquecimento", texto: "Remo leve 4 min + alongamento de posterior e quadril" },
         ],
       },
       {
