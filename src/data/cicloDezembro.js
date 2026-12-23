@@ -135,30 +135,44 @@ export const SEMANAS_DEZEMBRO = [
         date: "2026-12-24",
         dow: "QUI",
         num: "24",
-        title: "Endurance + parada de mão",
-        subtitle: "Motor em formato CrossFit · Volta do ombro",
+        title: "HSPU + corrida e parada de mão",
+        subtitle: "Ginástica de ombro · Motor",
         blocks: [
           { titulo: "Mobilidade · 3 min", itens: ["Rotação torácica no chão — 1 min", "Alongamento de ombro na parede — 1 min", "Mobilidade de punho — 1 min"] },
-          { titulo: "Aquecimento específico · 8 min", itens: ["2 voltas: 200m corrida leve + 10 air squat + 8 push-up", "3 subidas na parede, segurando 15s em handstand hold"] },
           {
-            titulo: "Skill · Parada de mão · 12 min",
-            texto: "4 rounds, sem pressa e sem chegar na falha",
-            itens: ["20–30s handstand hold na parede", "3 box pike push-up (pés na caixa, quadril alto)", "5–10m de tentativa de handstand walk"],
-          },
-          {
-            titulo: "WOD · ENGINE",
-            extra: "5 rounds · 1 min de descanso entre rounds",
-            itens: ["400m corrida", "12 wall ball 9/6kg", "10 box jump-over 60/50cm"],
-            escalas: [
-              ["RX+", "15 wall ball · 12 box jump-over"],
-              ["RX", "Como prescrito"],
-              ["Intermediário", "300m · 10 wall ball 6/4kg · 10 step-over"],
-              ["Iniciante", "200m · 10 wall ball 4kg · 8 step-up · 90s de descanso"],
+            titulo: "Aquecimento específico · 10 min",
+            itens: [
+              "5 min de máquina progressiva (Echo Bike ou remo) — Z1 até Z2",
+              "2 voltas: 200m corrida leve + 8 push-up + 20s handstand hold na parede",
             ],
           },
-          { nota: "Estratégia: mesmo tempo do round 1 ao 5 — o primeiro tem que parecer fácil. O minuto de descanso existe pra isso, não pra compensar ter saído rápido demais." },
-          { nota: "O bloco de parada de mão é curto de propósito. Ombro voltando de inatividade responde a frequência, não a volume — melhor pouco em vários dias do que muito de uma vez." },
-          { titulo: "Desaquecimento", texto: "8 min de bike leve + alongamento de ombro, peitoral e tríceps" },
+          {
+            titulo: "Técnica · HSPU · 10 min",
+            texto: "Qualidade, sem pressa — cada tentativa vale mais que a contagem",
+            itens: [
+              "5 subidas na parede, segurando 10s encaixado em cima",
+              "5x3 HSPU negativo, descida em 3s (ou box HSPU se o ombro reclamar)",
+            ],
+          },
+          {
+            titulo: "Força · HSPU · 10 min",
+            texto: "5 séries de 3–5 reps · descanso 90s",
+            itens: ["Estrito enquanto sair limpo; kipping quando travar", "Parar a série com 1 rep ainda na reserva"],
+          },
+          {
+            titulo: "WOD · PAREDE E ESTRADA",
+            extra: "4 rounds for time · cap 20",
+            itens: ["400m corrida", "10m handstand walk", "10 burpee over the box", "20 sit-up"],
+            escalas: [
+              ["RX+", "15m handstand walk · 12 burpee over the box"],
+              ["RX", "Como prescrito"],
+              ["Intermediário", "300m · 3 wall walk no lugar do handstand walk · 8 burpee"],
+              ["Iniciante", "200m · 30s handstand hold · 8 burpee over the box · 15 sit-up"],
+            ],
+          },
+          { nota: "Estratégia: a corrida é o descanso do ombro. Sai controlado nela pra chegar na parede com braço, não com pressa — handstand walk cansado vira tentativa desperdiçada." },
+          { nota: "Dia pesado de ombro: técnica, força e depois handstand walk e burpee no WOD. Se o ombro falar mais alto, corte a série de força antes de cortar o WOD." },
+          { titulo: "Desaquecimento", texto: "8 min de máquina leve + alongamento de ombro, peitoral e tríceps" },
         ],
       },
       {
