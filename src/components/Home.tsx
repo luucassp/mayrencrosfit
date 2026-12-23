@@ -5,6 +5,7 @@ import { semanaDoCiclo, isoLocal, proximoDia } from "../lib/ciclo.js";
 import { CICLO_INFO } from "../data/ciclo.js";
 import { ACCENT } from "../lib/theme.js";
 import { BackgroundAnimado } from "./BackgroundAnimado.tsx";
+import { HeroTreino, FocoTreino } from "./ui/painel-treino.tsx";
 
 type Historico = { id: string; data: string; diaId: string; diaLabel: string; foco: string };
 type Dashboard = {
@@ -29,13 +30,6 @@ type Props = {
 // Por isso ela é contada a partir do próprio ciclo. Fora do ciclo não há nada
 // programado, e aí este padrão serve só pra o anel não ficar sobre zero.
 const TREINOS_SEMANA_PADRAO = 6;
-
-function saudacao() {
-  const h = new Date().getHours();
-  if (h < 12) return "Bom dia";
-  if (h < 18) return "Boa tarde";
-  return "Boa noite";
-}
 
 // Anel de progresso estilo Apple Fitness.
 function Ring({ value, max, color, size = 72, thickness = 7, children }: {
@@ -189,12 +183,12 @@ export default function Home({ user, token, onVerCiclo, onVerBiblioteca, onVerEv
           initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
           className="flex items-start justify-between mb-8"
         >
+          {/* A saudação agora vive no HeroTreino, logo abaixo — aqui ficou só a marca. */}
           <div>
-            <div className="text-[#888] text-sm font-mono tracking-widest uppercase">{saudacao()} 🔥</div>
-            <h1 className="text-3xl font-bold font-display mt-1 leading-tight">{user.nome}</h1>
-            <div className="text-[10px] font-mono tracking-widest mt-1" style={{ color: ACCENT }}>
-              MAYRENCROSFIT · {CICLO_INFO.ciclo.toUpperCase()}
+            <div className="font-display text-xl font-bold leading-none tracking-wide" style={{ color: ACCENT }}>
+              MAYRENCROSFIT
             </div>
+            <div className="mt-1 text-[10px] font-mono tracking-widest text-[#666]">{CICLO_INFO.ciclo.toUpperCase()}</div>
           </div>
           <div className="relative">
             <button
@@ -306,6 +300,15 @@ export default function Home({ user, token, onVerCiclo, onVerBiblioteca, onVerEv
               </button>
             </div>
           )}
+        </motion.div>
+
+        {/* Painel bento: adesão dos 30 dias + foco do trabalho */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.12 }}
+          className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3"
+        >
+          <HeroTreino nome={user.nome} historico={historico} onAbrirDia={onAbrirDia} />
+          <FocoTreino historico={historico} />
         </motion.div>
 
         {/* Grid 2x2 de stats */}

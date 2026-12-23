@@ -4,6 +4,22 @@
   --font-sans: "Geist", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
   --font-display: "Barlow Condensed", "Geist", system-ui, -apple-system, sans-serif;
+
+  /* Cores semânticas no padrão shadcn. Declaradas aqui, o Tailwind v4 gera as
+     duas coisas de uma vez: as utilities (bg-card, border-border, ring-ring) e
+     as variáveis --color-* que dá pra ler em style inline e dentro de SVG.
+     É o que falta pra componentes de fora (21st.dev, shadcn) renderizarem com
+     a identidade do app em vez de transparente. Os valores são os mesmos dos
+     --bg/--border/--text abaixo, que seguem valendo no CSS que não é Tailwind. */
+  --color-background: #080808;
+  --color-foreground: #f0ece4;
+  --color-card: #0f0f0f;
+  --color-card-foreground: #f0ece4;
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #888888;
+  --color-border: #1f1f1f;
+  --color-ring: #ff8c1a;
+  --color-accent-brand: #ff8c1a;
 }
 
 :root {
