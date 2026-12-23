@@ -17,9 +17,15 @@
 // 3. A SEMANA 1 (21–27/12) tem 7 dias, com treino na segunda, e segue regras
 //    próprias trazidas do planejamento do Sergio: sem argolas, sem bar
 //    muscle-up e sem corda; Ski erg trocado por Echo Bike ou remo; corrida
-//    todo dia; Clean e Snatch em dias separados; deadlift só no sábado; e
-//    elementos de Hyrox (trenó, farmer carry, sandbag). Cada WOD traz tabela
-//    de escalas (RX+/RX/Intermediário/Iniciante) no campo `escalas`.
+//    todo dia; Clean e Snatch em dias separados; deadlift só no sábado. Cada
+//    WOD traz tabela de escalas (RX+/RX/Intermediário/Iniciante) em `escalas`.
+//
+//    Dois dias dessa semana foram refeitos depois, com a semana já em curso:
+//    24/12 saiu do formato Hyrox (sem trenó nem farmer carry) e virou HSPU +
+//    corrida + handstand walk, pra começar a recuperar o ombro, e sem wall
+//    ball porque já houve wall ball em 22 e 23. 25/12 virou treino de rua:
+//    a academia não abre no Natal. Nenhum dos dois usa barra fixa — a pegada
+//    está sendo poupada.
 //    As semanas 2 a 4 ainda seguem o padrão antigo — segunda de descanso,
 //    com bar muscle-up e double-under. Alinhar o resto do mês a essas regras
 //    novas é um trabalho que ficou em aberto, por escolha.
@@ -135,57 +141,85 @@ export const SEMANAS_DEZEMBRO = [
         date: "2026-12-24",
         dow: "QUI",
         num: "24",
-        title: "Motor · Hyrox",
-        subtitle: "Intervalos aeróbicos · Trenó",
+        title: "HSPU + corrida e parada de mão",
+        subtitle: "Ginástica de ombro · Motor",
         blocks: [
-          { titulo: "Mobilidade · 3 min", itens: ["World's greatest stretch — 2 min", "Panturrilha na parede — 1 min"] },
-          { titulo: "Aquecimento específico · 8 min", itens: ["5 min de Echo Bike progressivo", "2 voltas: 10m sled push leve + 10 wall ball + 100m corrida"] },
-          { titulo: "Sem bloco de força", texto: "Hoje o trabalho é o motor: Z3–Z4 controlado, sem estourar." },
+          { titulo: "Mobilidade · 3 min", itens: ["Rotação torácica no chão — 1 min", "Alongamento de ombro na parede — 1 min", "Mobilidade de punho — 1 min"] },
           {
-            titulo: "WOD · VÉSPERA",
-            extra: "4 rounds · 4 min de trabalho / 2 min de descanso",
+            titulo: "Aquecimento específico · 10 min",
             itens: [
-              "Round ímpar: 400m corrida + 2x15m sled push (peso de prova Hyrox) + cal Echo Bike até o fim do tempo",
-              "Round par: 400m corrida + 20m farmer carry 2x24/16kg + cal remo até o fim do tempo",
-            ],
-            escalas: [
-              ["RX+", "Trenó peso Pro"],
-              ["RX", "Trenó peso Open"],
-              ["Intermediário", "Trenó −20kg · farmer 2x20/12kg"],
-              ["Iniciante", "Trenó leve · 300m · farmer 2x16/10kg"],
+              "5 min de máquina progressiva (Echo Bike ou remo) — Z1 até Z2",
+              "2 voltas: 200m corrida leve + 8 push-up + 20s handstand hold na parede",
             ],
           },
-          { nota: "Estratégia: anote as calorias de cada round. A meta é manter a mesma pontuação nos 4 rounds — variação de no máximo 2 cal." },
-          { titulo: "Desaquecimento", texto: "10 min de caminhada ou bike leve + mobilidade de quadril" },
+          {
+            titulo: "Técnica · HSPU · 10 min",
+            texto: "Qualidade, sem pressa — cada tentativa vale mais que a contagem",
+            itens: [
+              "5 subidas na parede, segurando 10s encaixado em cima",
+              "5x3 HSPU negativo, descida em 3s (ou box HSPU se o ombro reclamar)",
+            ],
+          },
+          {
+            titulo: "Força · HSPU · 10 min",
+            texto: "5 séries de 3–5 reps · descanso 90s",
+            itens: ["Estrito enquanto sair limpo; kipping quando travar", "Parar a série com 1 rep ainda na reserva"],
+          },
+          {
+            titulo: "WOD · PAREDE E ESTRADA",
+            extra: "4 rounds for time · cap 20",
+            itens: ["400m corrida", "10m handstand walk", "10 burpee over the box", "20 sit-up"],
+            escalas: [
+              ["RX+", "15m handstand walk · 12 burpee over the box"],
+              ["RX", "Como prescrito"],
+              ["Intermediário", "300m · 3 wall walk no lugar do handstand walk · 8 burpee"],
+              ["Iniciante", "200m · 30s handstand hold · 8 burpee over the box · 15 sit-up"],
+            ],
+          },
+          { nota: "Estratégia: a corrida é o descanso do ombro. Sai controlado nela pra chegar na parede com braço, não com pressa — handstand walk cansado vira tentativa desperdiçada." },
+          { nota: "Dia pesado de ombro: técnica, força e depois handstand walk e burpee no WOD. Se o ombro falar mais alto, corte a série de força antes de cortar o WOD." },
+          { titulo: "Desaquecimento", texto: "8 min de máquina leve + alongamento de ombro, peitoral e tríceps" },
         ],
       },
       {
         date: "2026-12-25",
         dow: "SEX",
         num: "25",
-        title: "Clean & Jerk · Natal",
-        subtitle: "Opcional com família/amigos · Formato festivo",
+        title: "Corrida de Natal",
+        subtitle: "Só rua · Sem equipamento · Academia fechada",
         blocks: [
-          { titulo: "Mobilidade · 3 min", itens: ["Front rack com banda — 1 min", "Mobilidade de quadril 90/90 — 2 min"] },
-          { titulo: "Aquecimento específico · 8 min", itens: ["2 voltas: 200m corrida + 5 muscle clean + 5 front squat + 5 push jerk com barra vazia", "Clean pull + hang power clean x3 subindo até 50%"] },
+          { titulo: "Mobilidade · 5 min", itens: ["Quadril 90/90 — 2 min", "Panturrilha na parede — 1 min", "Tornozelo e tibial — 2 min"] },
           {
-            titulo: "LPO · Clean & Jerk · 15 min",
-            texto: "Clean & Jerk complexo @ 65–70% — EMOM 10",
-            itens: ["1 power clean + 1 hang clean + 1 jerk por minuto", "Foco: receber o clean firme e fazer o dip do jerk na vertical"],
-          },
-          {
-            titulo: "WOD · 25/12",
-            extra: "5 rounds for time · cap 20 · 25 reps por round",
-            itens: ["250m corrida", "5 clean & jerk 60/40kg", "10 wall ball 9/6kg", "10 box jump-over 60/50cm"],
-            escalas: [
-              ["RX+", "70/47,5kg"],
-              ["RX", "60/40kg"],
-              ["Intermediário", "45/30kg · step-over"],
-              ["Iniciante", "DB C&J 15/10kg · 200m · step-up 50/40cm"],
+            titulo: "Aquecimento · 10 min",
+            itens: [
+              "3 min de caminhada rápida",
+              "5 min de corrida leve, subindo o ritmo aos poucos",
+              "Educativos: 2x (20m skipping + 20m anfersen + 20m passada longa)",
             ],
           },
-          { nota: "Estratégia: C&J em singles, toque e solte. Rounds em ~3:30. Em dupla: um corre, o outro executa, e trocam." },
-          { titulo: "Desaquecimento", texto: "Alongamento livre de 5 min. Bom Natal! 🎄" },
+          {
+            titulo: "WOD · ESTRADA DE NATAL",
+            extra: "5 rounds · 800m forte / 2 min de caminhada",
+            itens: [
+              "800m em ritmo forte — o mesmo tempo nos 5 tiros",
+              "2 min de caminhada entre eles, sem sentar",
+              "~4 km de corrida no total, em torno de 30 min",
+            ],
+            escalas: [
+              ["RX+", "6 rounds · 90s de caminhada"],
+              ["RX", "Como prescrito"],
+              ["Intermediário", "5x 600m · 2 min de caminhada"],
+              ["Iniciante", "5x 400m · 2 min de caminhada, ou 30 min contínuos em Z2"],
+            ],
+          },
+          {
+            titulo: "Finalização · 10 min",
+            texto: "3 rounds, sem pressa — só peso do corpo, nada de ombro nem de pegada",
+            itens: ["20 air squat", "20 sit-up", "20 passadas alternadas"],
+          },
+          { nota: "Estratégia: escolha o ritmo pelo 5º tiro, não pelo 1º. Se o último sair mais lento que o primeiro, saiu rápido demais — a graça do treino é terminar nos mesmos segundos em que começou." },
+          { nota: "Dia de rua porque a academia não abre. Sem barra, sem máquina, sem nada pra carregar: é o descanso de que o ombro e a pegada precisam depois de quinta." },
+          { titulo: "Desaquecimento", texto: "5 min de caminhada leve + alongamento de posterior, panturrilha e quadril. Bom Natal! 🎄" },
         ],
       },
       {

@@ -10,6 +10,10 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
+      // O registro é nosso, em src/lib/pwa.js: o script que o plugin injeta só
+      // registra o service worker e para por aí — não procura versão nova nem
+      // recarrega a página quando ela chega.
+      injectRegister: null,
       includeAssets: ["favicon.ico", "icon.svg"],
       manifest: {
         name: "Mayrencrosfit",
